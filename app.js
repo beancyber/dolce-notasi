@@ -107,29 +107,34 @@
 
         var keySigAcc = KEY_SIG_ACCIDENTALS[state.score.keySignature] || {};
         var keyAcc = keySigAcc[letter] || null;
-        var effectiveAcc;
+        var pitchAcc;
         var displayAcc;
 
         if (accidental === "n") {
-            effectiveAcc = null;
+            pitchAcc = null;
             displayAcc = keyAcc ? "n" : null;
         } else if (!accidental) {
-            effectiveAcc = keyAcc;
+            pitchAcc = keyAcc;
             displayAcc = null;
         } else {
-            effectiveAcc = accidental;
+            pitchAcc = accidental;
             displayAcc = (accidental === keyAcc) ? null : accidental;
         }
 
-        var key = letter + (effectiveAcc === "#" ? "#" : effectiveAcc === "b" ? "b" : "") + "/" + octave;
+        var vexKey = letter + "/" + octave;
+        if (displayAcc && displayAcc !== "n") {
+            vexKey = letter + displayAcc + "/" + octave;
+        }
+        var playbackPitch = letter + (pitchAcc === "#" ? "#" : pitchAcc === "b" ? "b" : "") + "/" + octave;
 
         measure.notes.push({
-            keys: [key],
+            keys: [vexKey],
             duration: dur,
             dotted: dotted,
             isRest: false,
             accidental: displayAcc,
-            rawAccidental: effectiveAcc
+            rawAccidental: pitchAcc,
+            playbackPitch: playbackPitch
         });
 
         renderScore();
@@ -470,7 +475,7 @@
             var durSec = durBeats * beatDuration;
 
             if (!note.isRest) {
-                var pitch = vexToTonePitch(note.keys[0]);
+                var pitch = vexToTonePitch(note.playbackPitch || note.keys[0]);
                 try {
                     state.synth.triggerAttackRelease(pitch, durSec * 0.9, now + time);
                 } catch (e) { /* skip bad notes */ }
