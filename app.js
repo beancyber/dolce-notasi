@@ -134,7 +134,10 @@
             isRest: false,
             accidental: displayAcc,
             rawAccidental: pitchAcc,
-            playbackPitch: playbackPitch
+            playbackPitch: playbackPitch,
+            letter: letter,
+            noteOctave: octave,
+            pitchAcc: pitchAcc
         });
 
         renderScore();
@@ -277,22 +280,45 @@
 
         var vfNotes = [];
 
+        var keySigAcc = KEY_SIG_ACCIDENTALS[state.score.keySignature] || {};
+
         for (var i = 0; i < measure.notes.length; i++) {
             var n = measure.notes[i];
             var durStr = n.duration;
             if (n.dotted) durStr += "d";
             if (n.isRest) durStr += "r";
 
+            var renderKeys = n.keys;
+            var renderAcc = n.accidental;
+
+            if (!n.isRest) {
+                var noteLetter = n.letter || n.keys[0].split("/")[0].charAt(0);
+                var noteOctave = n.noteOctave || n.keys[0].split("/")[1];
+                var notePitchAcc = (n.pitchAcc !== undefined) ? n.pitchAcc : n.rawAccidental;
+                var sigAcc = keySigAcc[noteLetter] || null;
+
+                renderKeys = [noteLetter + "/" + noteOctave];
+                if (notePitchAcc === sigAcc) {
+                    renderAcc = null;
+                } else if (!notePitchAcc && sigAcc) {
+                    renderAcc = "n";
+                } else if (notePitchAcc) {
+                    renderAcc = notePitchAcc;
+                } else {
+                    renderAcc = null;
+                }
+            }
+
             var noteParams = {
                 clef: state.score.clef,
-                keys: n.keys,
+                keys: renderKeys,
                 duration: durStr
             };
 
             var staveNote = new VF.StaveNote(noteParams);
 
-            if (n.accidental && !n.isRest) {
-                staveNote.addAccidental(0, new VF.Accidental(n.accidental));
+            if (renderAcc && !n.isRest) {
+                staveNote.addAccidental(0, new VF.Accidental(renderAcc));
             }
 
             if (n.dotted) {
@@ -340,31 +366,23 @@
 
         switch (type) {
             case "violin":
-                vibrato = new Tone.Vibrato({ frequency: 5.5, depth: 0.12, type: "sine" });
+                vibrato = new Tone.Vibrato({ frequency: 5, depth: 0.015, type: "sine" });
                 vibrato.toDestination();
                 state.synthEffects.push(vibrato);
-                synth = new Tone.PolySynth(Tone.FMSynth, {
-                    harmonicity: 2,
-                    modulationIndex: 1.2,
-                    oscillator: { type: "sine" },
-                    envelope: { attack: 0.12, decay: 0.2, sustain: 0.85, release: 0.4 },
-                    modulation: { type: "triangle" },
-                    modulationEnvelope: { attack: 0.25, decay: 0.2, sustain: 0.8, release: 0.4 }
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sawtooth8" },
+                    envelope: { attack: 0.08, decay: 0.25, sustain: 0.8, release: 0.4 }
                 });
                 synth.connect(vibrato);
                 break;
 
             case "cello":
-                vibrato = new Tone.Vibrato({ frequency: 4.5, depth: 0.1, type: "sine" });
+                vibrato = new Tone.Vibrato({ frequency: 4.5, depth: 0.012, type: "sine" });
                 vibrato.toDestination();
                 state.synthEffects.push(vibrato);
-                synth = new Tone.PolySynth(Tone.FMSynth, {
-                    harmonicity: 1.5,
-                    modulationIndex: 1.8,
-                    oscillator: { type: "sine" },
-                    envelope: { attack: 0.18, decay: 0.3, sustain: 0.85, release: 0.5 },
-                    modulation: { type: "triangle" },
-                    modulationEnvelope: { attack: 0.4, decay: 0.3, sustain: 0.7, release: 0.5 }
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sawtooth4" },
+                    envelope: { attack: 0.15, decay: 0.3, sustain: 0.85, release: 0.5 }
                 });
                 synth.connect(vibrato);
                 break;
@@ -475,7 +493,13 @@
             var durSec = durBeats * beatDuration;
 
             if (!note.isRest) {
-                var pitch = vexToTonePitch(note.playbackPitch || note.keys[0]);
+                var pitchStr;
+                if (note.letter) {
+                    pitchStr = note.letter + (note.pitchAcc === "#" ? "#" : note.pitchAcc === "b" ? "b" : "") + "/" + note.noteOctave;
+                } else {
+                    pitchStr = note.playbackPitch || note.keys[0];
+                }
+                var pitch = vexToTonePitch(pitchStr);
                 try {
                     state.synth.triggerAttackRelease(pitch, durSec * 0.9, now + time);
                 } catch (e) { /* skip bad notes */ }
