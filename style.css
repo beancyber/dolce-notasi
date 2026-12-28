@@ -613,11 +613,10 @@ body {
 
 #app-footer {
     text-align: center;
-    padding: 24px 16px;
-    background: var(--primary);
-    color: rgba(255,255,255,0.75);
+    padding: 16px;
+    color: var(--text-muted);
     font-size: 0.85rem;
-    margin-top: 24px;
+    border-top: 1px solid var(--border);
 }
 
 #app-footer p {
@@ -627,5 +626,4 @@ body {
 #app-footer p:last-child {
     font-size: 0.8rem;
     letter-spacing: 1px;
-    color: rgba(255,255,255,0.55);
 }
