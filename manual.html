@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Lengkap Dolce Notasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f7;
+            color: #1a1a2e;
+            line-height: 1.8;
+            padding: 0;
+        }
+        .hero {
+            background: linear-gradient(135deg, #2d1b69 0%, #4a3298 100%);
+            color: white;
+            padding: 48px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+        .hero p { opacity: 0.85; font-size: 1.05rem; }
+        .container { max-width: 820px; margin: 0 auto; padding: 20px; }
+
+        /* Table of Contents */
+        .toc {
+            background: white;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .toc h2 { color: #2d1b69; font-size: 1.2rem; margin-bottom: 12px; }
+        .toc ol { margin-left: 20px; }
+        .toc li { margin-bottom: 4px; }
+        .toc a { color: #4a3298; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        h2 {
+            color: #2d1b69;
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecedf0;
+        }
+        h3 { color: #4a3298; font-size: 1.05rem; margin: 20px 0 10px; }
+        h4 { color: #2d1b69; font-size: 0.95rem; margin: 14px 0 8px; }
+        p { margin-bottom: 12px; }
+        ul, ol { margin-left: 24px; margin-bottom: 14px; }
+        li { margin-bottom: 8px; }
+        strong { color: #2d1b69; }
+
+        .kbd {
+            display: inline-block;
+            background: #ecedf0;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 1px 8px;
+            font-size: 0.82rem;
+            font-family: monospace;
+            font-weight: 600;
+        }
+        .btn-label {
+            display: inline-block;
+            background: #2d1b69;
+            color: white;
+            border-radius: 4px;
+            padding: 1px 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .tip {
+            background: #f0f4ff;
+            border-left: 4px solid #4a3298;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 14px 0;
+            font-size: 0.92rem;
+        }
+        .warning {
+            background: #fff8f0;
+            border-left: 4px solid #f59e0b;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 14px 0;
+            font-size: 0.92rem;
+        }
+        .important {
+            background: #fef2f2;
+            border-left: 4px solid #e94560;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 14px 0;
+            font-size: 0.92rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 10px 14px;
+            border: 1px solid #ecedf0;
+            text-align: left;
+        }
+        th { background: #f5f5f7; font-weight: 600; color: #2d1b69; }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #4a3298;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: #2d1b69;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .step-title {
+            display: flex;
+            align-items: center;
+            margin: 22px 0 10px;
+            color: #4a3298;
+            font-size: 1.08rem;
+            font-weight: 600;
+        }
+
+        .ui-box {
+            background: #f8f8fa;
+            border: 1px solid #e0e0e5;
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        .ui-box strong { color: #4a3298; }
+        .ui-box code {
+            background: #ecedf0;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+        }
+
+        .example-box {
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin: 14px 0;
+        }
+        .example-box h4 { color: #276749; margin-top: 0; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #6b7280;
+            font-size: 0.82rem;
+        }
+
+        @media print {
+            .hero { padding: 20px; }
+            section { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+            .back-link { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Panduan Lengkap Dolce Notasi</h1>
+        <p>Aplikasi Editor Notasi Balok untuk Musisi</p>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-link">&larr; Kembali ke Editor</a>
+
+        <!-- DAFTAR ISI -->
+        <div class="toc">
+            <h2>Daftar Isi</h2>
+            <ol>
+                <li><a href="#intro">Apa itu Dolce Notasi?</a></li>
+                <li><a href="#tampilan">Mengenal Tampilan Aplikasi</a></li>
+                <li><a href="#mulai">Langkah Awal: Menyiapkan Partitur Baru</a></li>
+                <li><a href="#menulis">Cara Menulis Not Balok</a></li>
+                <li><a href="#fitur">Penjelasan Semua Fitur</a></li>
+                <li><a href="#playback">Mendengarkan Hasil Notasi (Playback)</a></li>
+                <li><a href="#simpan">Menyimpan dan Membuka Partitur</a></li>
+                <li><a href="#ekspor">Cara Ekspor ke PDF, PNG, dan JSON</a></li>
+                <li><a href="#tutorial">Tutorial Lengkap: Menulis Lagu dari Awal sampai Cetak PDF</a></li>
+                <li><a href="#keyboard">Pintasan Keyboard (Komputer)</a></li>
+                <li><a href="#android">Panduan untuk HP Android</a></li>
+                <li><a href="#faq">Pertanyaan Umum &amp; Pemecahan Masalah</a></li>
+            </ol>
+        </div>
+
+        <!-- 1. INTRO -->
+        <section id="intro">
+            <h2>1. Apa itu Dolce Notasi?</h2>
+            <p>Dolce Notasi adalah aplikasi untuk <strong>menulis notasi balok</strong> (partitur musik) langsung dari browser. Tidak perlu install aplikasi tambahan &mdash; cukup buka di Chrome, Firefox, atau Edge, baik di komputer maupun di HP Android.</p>
+            <p>Aplikasi ini cocok untuk:</p>
+            <ul>
+                <li>Menulis aransemen lagu untuk latihan atau pertunjukan</li>
+                <li>Membuat partitur untuk murid les biola/piano</li>
+                <li>Mencatat ide melodi dengan cepat</li>
+                <li>Mendengarkan notasi yang sudah ditulis (dengan suara biola, piano, flute, dll.)</li>
+                <li>Mencetak partitur ke kertas atau menyimpan sebagai file PDF</li>
+            </ul>
+        </section>
+
+        <!-- 2. TAMPILAN -->
+        <section id="tampilan">
+            <h2>2. Mengenal Tampilan Aplikasi</h2>
+            <p>Saat membuka aplikasi, Anda akan melihat beberapa bagian utama dari atas ke bawah:</p>
+
+            <div class="ui-box">
+                <strong>Bilah Judul (paling atas, warna ungu)</strong><br>
+                Berisi nama aplikasi dan tombol-tombol: <span class="btn-label">Baru</span> <span class="btn-label">Simpan</span> <span class="btn-label">Buka</span> <span class="btn-label">Ekspor</span> <span class="btn-label">?</span> (panduan ini)
+            </div>
+
+            <div class="ui-box">
+                <strong>Kolom Judul &amp; Pengarang</strong><br>
+                Dua kolom teks untuk mengetik judul lagu dan nama pengarang/arranger. Teks ini akan ikut tercetak saat Anda mengekspor partitur.
+            </div>
+
+            <div class="ui-box">
+                <strong>Bilah Pengaturan</strong><br>
+                Berisi pilihan-pilihan dasar partitur:
+                <ul style="margin-top:6px">
+                    <li><strong>Kunci</strong> &mdash; Treble (kunci G) atau Bass (kunci F)</li>
+                    <li><strong>Birama</strong> &mdash; tanda birama (4/4, 3/4, 2/4, 6/8, 2/2)</li>
+                    <li><strong>Nada Dasar</strong> &mdash; key signature (C Mayor, G Mayor, D Mayor, dll.)</li>
+                    <li><strong>Tempo</strong> &mdash; kecepatan dalam BPM (ketukan per menit)</li>
+                    <li><strong>Instrumen</strong> &mdash; suara yang digunakan saat playback (Biola, Piano, Flute, Organ, Cello, Synthesizer)</li>
+                </ul>
+            </div>
+
+            <div class="ui-box">
+                <strong>Bilah Kontrol Not</strong><br>
+                Tombol-tombol untuk memilih jenis not yang ingin Anda tulis:
+                <ul style="margin-top:6px">
+                    <li><strong>Durasi Not</strong> &mdash; penuh, setengah, seperempat, seperdelapan, seperenambelas</li>
+                    <li><strong>Aksidental</strong> &mdash; kres (#), mol (b), natural</li>
+                    <li><strong>Lainnya</strong> &mdash; Titik (dotted), Istirahat (rest), Legato (tie)</li>
+                    <li><strong>Edit</strong> &mdash; Hapus (not terakhir), Hapus Bar (satu birama)</li>
+                </ul>
+            </div>
+
+            <div class="ui-box">
+                <strong>Bilah Playback</strong><br>
+                Tombol <span class="btn-label">Mainkan</span> dan <span class="btn-label">Berhenti</span>, beserta progress bar yang menunjukkan posisi pemutaran.
+            </div>
+
+            <div class="ui-box">
+                <strong>Area Notasi (bagian putih besar)</strong><br>
+                Di sinilah notasi balok Anda ditampilkan. Not-not yang Anda masukkan akan muncul di sini secara otomatis, lengkap dengan garis paranada, kunci, tanda birama, dan tanda mula (key signature).
+            </div>
+
+            <div class="ui-box">
+                <strong>Keyboard Piano (paling bawah)</strong><br>
+                Piano virtual dua oktaf untuk memasukkan not. Ada juga tombol pemilih oktaf (2-6) di atasnya. Klik/sentuh tuts piano untuk menambahkan not ke partitur.
+            </div>
+        </section>
+
+        <!-- 3. LANGKAH AWAL -->
+        <section id="mulai">
+            <h2>3. Langkah Awal: Menyiapkan Partitur Baru</h2>
+            <p>Sebelum mulai menulis not, siapkan dulu pengaturan dasar partitur Anda. Ini seperti menyiapkan kertas kosong sebelum menulis.</p>
+
+            <div class="step-title"><span class="step-num">1</span> Ketik Judul Lagu</div>
+            <p>Klik kolom <strong>"Judul Lagu"</strong> di bagian atas (di bawah bilah ungu), lalu ketik judul lagu Anda. Misalnya: "Twinkle Twinkle Little Star".</p>
+
+            <div class="step-title"><span class="step-num">2</span> Ketik Nama Pengarang</div>
+            <p>Klik kolom <strong>"Pengarang / Arranger"</strong> di sebelahnya, lalu ketik nama Anda atau nama komposer. Misalnya: "Arr. Dolce Music Class".</p>
+
+            <div class="step-title"><span class="step-num">3</span> Pilih Kunci (Clef)</div>
+            <p>Pada dropdown <strong>Kunci</strong>, pilih:</p>
+            <ul>
+                <li><strong>Treble (G)</strong> &mdash; untuk biola, flute, vokal, piano tangan kanan. <em>Ini yang paling umum dipakai.</em></li>
+                <li><strong>Bass (F)</strong> &mdash; untuk cello, bass, piano tangan kiri.</li>
+            </ul>
+            <div class="tip">
+                <strong>Untuk aransemen biola:</strong> Pilih <strong>Treble (G)</strong> karena biola menggunakan kunci G.
+            </div>
+
+            <div class="step-title"><span class="step-num">4</span> Pilih Tanda Birama</div>
+            <p>Pada dropdown <strong>Birama</strong>, pilih tanda birama lagu Anda:</p>
+            <table>
+                <tr><th>Birama</th><th>Artinya</th><th>Contoh Lagu</th></tr>
+                <tr><td><strong>4/4</strong></td><td>4 ketuk per birama, masing-masing bernilai seperempat</td><td>Kebanyakan lagu pop, march</td></tr>
+                <tr><td><strong>3/4</strong></td><td>3 ketuk per birama</td><td>Waltz, lagu-lagu 3 ketuk</td></tr>
+                <tr><td><strong>2/4</strong></td><td>2 ketuk per birama</td><td>Polka, march cepat</td></tr>
+                <tr><td><strong>6/8</strong></td><td>6 ketuk (seperdelapan) per birama, terasa 2 ketuk besar</td><td>Barcarolle, lagu bergoyang</td></tr>
+                <tr><td><strong>2/2</strong></td><td>2 ketuk per birama, masing-masing bernilai setengah</td><td>Alla breve, march cepat</td></tr>
+            </table>
+
+            <div class="step-title"><span class="step-num">5</span> Pilih Nada Dasar (Key Signature)</div>
+            <p>Pada dropdown <strong>Nada Dasar</strong>, pilih tangga nada lagu Anda. Misalnya:</p>
+            <ul>
+                <li><strong>C Mayor</strong> &mdash; tidak ada kres atau mol (natural semua)</li>
+                <li><strong>G Mayor</strong> &mdash; 1 kres (F#)</li>
+                <li><strong>D Mayor</strong> &mdash; 2 kres (F#, C#)</li>
+                <li><strong>F Mayor</strong> &mdash; 1 mol (Bb)</li>
+            </ul>
+            <p>Tanda mula akan otomatis muncul di awal paranada.</p>
+
+            <div class="step-title"><span class="step-num">6</span> Atur Tempo</div>
+            <p>Ketik angka tempo pada kolom <strong>Tempo</strong> (dalam BPM = ketukan per menit):</p>
+            <ul>
+                <li><strong>60 BPM</strong> &mdash; lambat (Adagio)</li>
+                <li><strong>80 BPM</strong> &mdash; agak lambat (Andante)</li>
+                <li><strong>100 BPM</strong> &mdash; sedang (Moderato)</li>
+                <li><strong>120 BPM</strong> &mdash; cepat (Allegro)</li>
+                <li><strong>140+ BPM</strong> &mdash; sangat cepat (Vivace/Presto)</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">7</span> Pilih Instrumen</div>
+            <p>Pada dropdown <strong>Instrumen</strong>, pilih suara yang ingin Anda dengar saat memainkan notasi:</p>
+            <table>
+                <tr><th>Instrumen</th><th>Karakter Suara</th><th>Cocok Untuk</th></tr>
+                <tr><td><strong>Biola (Violin)</strong></td><td>Suara gesek dengan vibrato, hangat dan ekspresif</td><td>Latihan biola, cek melodi biola</td></tr>
+                <tr><td><strong>Piano</strong></td><td>Suara perkusif, jelas dan tegas</td><td>Cek harmoni, latihan piano</td></tr>
+                <tr><td><strong>Flute</strong></td><td>Suara tiup halus dan lembut</td><td>Aransemen flute</td></tr>
+                <tr><td><strong>Cello</strong></td><td>Suara gesek rendah dengan vibrato dalam</td><td>Aransemen cello</td></tr>
+                <tr><td><strong>Organ</strong></td><td>Suara tebal dengan chorus, sustain panjang</td><td>Musik gereja, paduan suara</td></tr>
+                <tr><td><strong>Synthesizer</strong></td><td>Suara elektronik modern</td><td>Musik pop, eksperimen</td></tr>
+            </table>
+            <div class="tip">
+                <strong>Default-nya adalah Biola (Violin)</strong> &mdash; karena aplikasi ini dibuat khusus untuk Dolce Music Class!
+            </div>
+        </section>
+
+        <!-- 4. CARA MENULIS NOT -->
+        <section id="menulis">
+            <h2>4. Cara Menulis Not Balok</h2>
+            <p>Setelah pengaturan siap, sekarang saatnya menulis not! Caranya sangat mudah: <strong>pilih jenis not, lalu klik piano</strong>.</p>
+
+            <h3>A. Pilih Durasi Not</h3>
+            <p>Di <strong>Bilah Kontrol Not</strong>, klik tombol durasi yang diinginkan. Tombol yang aktif akan berubah warna menjadi ungu.</p>
+            <table>
+                <tr><th>Tombol</th><th>Nama Not</th><th>Nilai (di 4/4)</th><th>Kapan Dipakai</th></tr>
+                <tr><td style="font-size:1.3rem">&#119133;</td><td>Not Penuh (Whole Note)</td><td>4 ketuk (1 birama penuh)</td><td>Nada panjang, nada terakhir lagu</td></tr>
+                <tr><td style="font-size:1.3rem">&#119134;</td><td>Not Setengah (Half Note)</td><td>2 ketuk</td><td>Nada agak panjang</td></tr>
+                <tr><td style="font-size:1.3rem">&#9833;</td><td>Not Seperempat (Quarter Note)</td><td>1 ketuk</td><td>Not paling umum dipakai</td></tr>
+                <tr><td style="font-size:1.3rem">&#9834;</td><td>Not Seperdelapan (Eighth Note)</td><td>&frac12; ketuk</td><td>Melodi cepat, ornamen</td></tr>
+                <tr><td style="font-size:1.3rem">&#119137;</td><td>Not Seperenambelas (16th Note)</td><td>&frac14; ketuk</td><td>Passage sangat cepat</td></tr>
+            </table>
+            <div class="tip">
+                <strong>Default:</strong> Saat pertama kali buka, durasi sudah dipilih ke <strong>Not Seperempat</strong> (tombol &#9833;). Ini not yang paling sering dipakai.
+            </div>
+
+            <h3>B. Klik Tuts Piano</h3>
+            <p>Setelah memilih durasi, <strong>klik tuts piano di bagian bawah layar</strong>. Not akan langsung muncul di paranada!</p>
+            <ul>
+                <li><strong>Tuts putih</strong> = not natural: Do (C), Re (D), Mi (E), Fa (F), Sol (G), La (A), Si (B)</li>
+                <li><strong>Tuts hitam</strong> = not kres: Do# (C#), Re# (D#), Fa# (F#), Sol# (G#), La# (A#)</li>
+            </ul>
+            <p>Setiap kali Anda klik piano, Anda juga akan mendengar suara not tersebut sebagai preview.</p>
+
+            <h3>C. Mengubah Oktaf</h3>
+            <p>Piano virtual menampilkan 2 oktaf sekaligus. Untuk mengubah rentang nada:</p>
+            <ul>
+                <li>Klik tombol angka <strong>2, 3, 4, 5,</strong> atau <strong>6</strong> di atas piano</li>
+                <li>Angka menunjukkan oktaf awal. Misalnya klik <strong>4</strong> = piano menampilkan oktaf 4 dan 5</li>
+            </ul>
+            <div class="tip">
+                <strong>Untuk biola:</strong> Sebagian besar melodi biola ada di <strong>oktaf 4 dan 5</strong> (G3 sampai E7). Mulai dari oktaf 4 sudah cukup untuk kebanyakan lagu. Naikkan ke 5 untuk nada tinggi.
+            </div>
+
+            <h3>D. Menambah Aksidental (Kres, Mol, Natural)</h3>
+            <p>Jika Anda perlu menambahkan tanda aksidental yang <strong>berbeda dari nada dasar</strong>:</p>
+            <ol>
+                <li><strong>Klik tombol aksidental</strong> yang diinginkan:
+                    <ul>
+                        <li>&#9839; <strong>Kres (Sharp)</strong> &mdash; menaikkan not setengah nada</li>
+                        <li>&#9837; <strong>Mol (Flat)</strong> &mdash; menurunkan not setengah nada</li>
+                        <li>&#9838; <strong>Natural</strong> &mdash; membatalkan kres/mol dari key signature</li>
+                    </ul>
+                </li>
+                <li>Tombol akan berubah warna ungu (aktif)</li>
+                <li>Sekarang <strong>klik tuts piano</strong> &mdash; not akan ditambahkan dengan aksidental tersebut</li>
+                <li><strong>Klik tombol aksidental lagi</strong> untuk menonaktifkannya</li>
+            </ol>
+            <div class="warning">
+                <strong>Penting:</strong> Aksidental yang sudah ada di key signature <strong>tidak perlu</strong> ditambahkan manual. Misalnya jika nada dasar G Mayor (1 kres: F#), semua not F otomatis dibaca sebagai F#. Anda hanya perlu menambah aksidental jika ingin menulis F natural di lagu ber-key G Mayor.
+            </div>
+
+            <h3>E. Not Bertitik (Dotted Note)</h3>
+            <p>Not bertitik adalah not yang durasinya ditambah setengah dari nilai aslinya.</p>
+            <ol>
+                <li>Klik tombol <span class="btn-label">Titik</span> (akan berubah ungu)</li>
+                <li>Klik piano untuk menambahkan not bertitik</li>
+                <li>Klik <span class="btn-label">Titik</span> lagi untuk mematikannya</li>
+            </ol>
+            <table>
+                <tr><th>Not Asli</th><th>Nilai Asli</th><th>Dengan Titik</th><th>Contoh Penggunaan</th></tr>
+                <tr><td>Setengah</td><td>2 ketuk</td><td>3 ketuk</td><td>Nada panjang di birama 3/4</td></tr>
+                <tr><td>Seperempat</td><td>1 ketuk</td><td>1&frac12; ketuk</td><td>Ritme titik (dotted rhythm)</td></tr>
+                <tr><td>Seperdelapan</td><td>&frac12; ketuk</td><td>&frac34; ketuk</td><td>Swing rhythm</td></tr>
+            </table>
+
+            <h3>F. Menambah Istirahat (Rest)</h3>
+            <ol>
+                <li>Pilih <strong>durasi</strong> istirahat yang diinginkan (sama seperti memilih durasi not)</li>
+                <li>Klik tombol <span class="btn-label">Ist.</span></li>
+                <li>Tanda istirahat akan muncul di paranada</li>
+            </ol>
+
+            <h3>G. Menghapus Not</h3>
+            <ul>
+                <li><span class="btn-label">Hapus</span> &mdash; menghapus <strong>satu not terakhir</strong> yang baru saja Anda masukkan</li>
+                <li><span class="btn-label">Hapus Bar</span> &mdash; menghapus <strong>semua not di birama terakhir</strong> (berguna jika Anda ingin mengulang satu birama)</li>
+            </ul>
+
+            <h3>H. Birama Otomatis</h3>
+            <p>Anda <strong>tidak perlu membuat birama baru secara manual</strong>. Saat satu birama sudah penuh (misalnya 4 ketuk di 4/4), birama baru otomatis dibuat dan not berikutnya masuk ke birama baru.</p>
+            <div class="warning">
+                <strong>Jika not tidak bisa ditambahkan:</strong> Artinya sisa ketukan di birama tidak cukup untuk durasi not yang Anda pilih. Misalnya birama 4/4 sudah terisi 3 ketuk, Anda tidak bisa menambah not setengah (2 ketuk) karena hanya sisa 1 ketuk. Solusi: pilih durasi yang lebih pendek, atau tambahkan istirahat dulu.
+            </div>
+        </section>
+
+        <!-- 5. PENJELASAN SEMUA FITUR -->
+        <section id="fitur">
+            <h2>5. Penjelasan Semua Fitur</h2>
+
+            <h3>Tombol di Bilah Judul (Atas)</h3>
+            <table>
+                <tr><th>Tombol</th><th>Fungsi</th></tr>
+                <tr><td><span class="btn-label">Baru</span></td><td>Membuat partitur kosong baru. Partitur yang sedang dikerjakan akan hilang jika belum disimpan.</td></tr>
+                <tr><td><span class="btn-label">Simpan</span></td><td>Menyimpan partitur ke penyimpanan browser. Bisa simpan baru atau timpa yang sudah ada.</td></tr>
+                <tr><td><span class="btn-label">Buka</span></td><td>Membuka partitur yang sudah pernah disimpan.</td></tr>
+                <tr><td><span class="btn-label">Ekspor</span></td><td>Mengekspor partitur ke PDF, PNG (gambar), atau JSON (file data).</td></tr>
+                <tr><td><span class="btn-label">?</span></td><td>Membuka panduan ini.</td></tr>
+            </table>
+
+            <h3>Pengaturan Partitur</h3>
+            <table>
+                <tr><th>Pengaturan</th><th>Penjelasan Detail</th></tr>
+                <tr><td><strong>Kunci</strong></td><td><strong>Treble (G)</strong>: digunakan untuk instrumen/vokal bernada tinggi &mdash; biola, flute, klarinet, vokal sopran/alto, piano tangan kanan.<br><strong>Bass (F)</strong>: untuk instrumen bernada rendah &mdash; cello, kontrabass, bassoon, vokal tenor/bass, piano tangan kiri.</td></tr>
+                <tr><td><strong>Birama</strong></td><td>Menentukan berapa ketuk dalam satu birama. Pilihan yang tersedia: 4/4, 3/4, 2/4, 6/8, 2/2.</td></tr>
+                <tr><td><strong>Nada Dasar</strong></td><td>Menentukan key signature (tanda mula). Tersedia 10 mayor dan 6 minor. Tanda kres/mol otomatis muncul di awal setiap baris paranada.</td></tr>
+                <tr><td><strong>Tempo</strong></td><td>Kecepatan pemutaran saat playback, dari 40 BPM (sangat lambat) sampai 240 BPM (sangat cepat).</td></tr>
+                <tr><td><strong>Instrumen</strong></td><td>Suara yang digunakan saat playback. Tidak mempengaruhi notasi yang tertulis &mdash; hanya mempengaruhi suara yang terdengar. Pilihan instrumen juga tersimpan bersama partitur.</td></tr>
+            </table>
+
+            <h3>Kontrol Not</h3>
+            <table>
+                <tr><th>Bagian</th><th>Penjelasan</th></tr>
+                <tr><td><strong>Durasi Not</strong></td><td>5 pilihan: penuh (4 ketuk), setengah (2), seperempat (1), seperdelapan (&frac12;), seperenambelas (&frac14;). Tombol aktif berwarna ungu.</td></tr>
+                <tr><td><strong>Aksidental</strong></td><td>Kres (#), Mol (b), Natural. Klik untuk mengaktifkan, klik lagi untuk mematikan. Hanya berlaku untuk not berikutnya yang dimasukkan.</td></tr>
+                <tr><td><strong>Titik</strong></td><td>Mengaktifkan not bertitik. Durasi not menjadi 1.5x lipat.</td></tr>
+                <tr><td><strong>Ist. (Istirahat)</strong></td><td>Menambahkan tanda istirahat sesuai durasi yang sedang dipilih.</td></tr>
+                <tr><td><strong>Legato</strong></td><td>Fitur legato/tie (akan hadir di versi berikutnya).</td></tr>
+                <tr><td><strong>Hapus</strong></td><td>Menghapus not terakhir. Seperti tombol "Undo".</td></tr>
+                <tr><td><strong>Hapus Bar</strong></td><td>Menghapus semua not di birama terakhir.</td></tr>
+            </table>
+        </section>
+
+        <!-- 6. PLAYBACK -->
+        <section id="playback">
+            <h2>6. Mendengarkan Hasil Notasi (Playback)</h2>
+            <p>Ini fitur yang sangat berguna &mdash; Anda bisa <strong>langsung mendengar bagaimana notasi Anda terdengar</strong>, jadi bisa mengecek apakah nadanya sudah benar sebelum dicetak.</p>
+
+            <div class="step-title"><span class="step-num">1</span> Pastikan Instrumen Sudah Dipilih</div>
+            <p>Pilih instrumen yang diinginkan di dropdown <strong>Instrumen</strong>. Untuk mengecek melodi biola, pilih <strong>Biola (Violin)</strong>.</p>
+
+            <div class="step-title"><span class="step-num">2</span> Klik Tombol Mainkan</div>
+            <p>Klik <span class="btn-label">&#9654; Mainkan</span> di bilah playback. Notasi akan dimainkan dari awal sampai akhir sesuai tempo yang sudah diatur.</p>
+
+            <div class="step-title"><span class="step-num">3</span> Perhatikan Progress Bar</div>
+            <p>Garis biru di bilah playback akan bergerak dari kiri ke kanan, menunjukkan posisi pemutaran saat ini.</p>
+
+            <div class="step-title"><span class="step-num">4</span> Berhenti Kapan Saja</div>
+            <p>Klik <span class="btn-label">&#9632; Berhenti</span> untuk menghentikan pemutaran.</p>
+
+            <div class="tip">
+                <strong>Jalan pintas:</strong> Tekan tombol <span class="kbd">Spasi</span> di keyboard komputer untuk memulai atau menghentikan pemutaran &mdash; tidak perlu klik mouse!
+            </div>
+
+            <div class="warning">
+                <strong>Di HP Android:</strong> Browser membutuhkan interaksi pengguna sebelum bisa memutar suara. Jadi <strong>sentuh layar / klik tombol apa saja terlebih dahulu</strong> sebelum menekan Mainkan.
+            </div>
+
+            <h3>Bagaimana Jika Suara Tidak Keluar?</h3>
+            <ul>
+                <li>Pastikan <strong>volume perangkat tidak di-mute</strong></li>
+                <li>Di HP, sentuh layar terlebih dahulu</li>
+                <li>Coba <strong>refresh halaman</strong> (tekan F5 atau tarik layar ke bawah di HP)</li>
+                <li>Pastikan koneksi internet aktif (diperlukan untuk memuat pustaka suara saat pertama kali)</li>
+            </ul>
+        </section>
+
+        <!-- 7. SIMPAN DAN BUKA -->
+        <section id="simpan">
+            <h2>7. Menyimpan dan Membuka Partitur</h2>
+
+            <h3>Cara Menyimpan</h3>
+            <ol>
+                <li>Klik tombol <span class="btn-label">Simpan</span> di bilah atas</li>
+                <li>Muncul jendela simpan. Anda punya dua pilihan:
+                    <ul>
+                        <li><strong>Simpan Baru</strong> &mdash; menyimpan sebagai partitur baru</li>
+                        <li><strong>Timpa</strong> &mdash; menimpa partitur yang sudah ada (berguna saat Anda mengedit lagu yang sudah pernah disimpan)</li>
+                    </ul>
+                </li>
+                <li>Setelah menyimpan, akan muncul pesan konfirmasi di bagian bawah layar</li>
+            </ol>
+            <div class="important">
+                <strong>Di mana data disimpan?</strong> Partitur disimpan di <strong>penyimpanan lokal browser</strong> (localStorage). Artinya: data hanya ada di browser dan perangkat yang Anda pakai. Jika Anda membersihkan data browser atau mengganti browser, data bisa hilang. Untuk backup yang aman, gunakan fitur <strong>Ekspor JSON</strong>.
+            </div>
+
+            <h3>Cara Membuka</h3>
+            <ol>
+                <li>Klik tombol <span class="btn-label">Buka</span> di bilah atas</li>
+                <li>Muncul daftar partitur yang pernah disimpan</li>
+                <li>Klik <span class="btn-label">Buka</span> di samping partitur yang ingin dibuka</li>
+                <li>Partitur akan dimuat lengkap dengan semua pengaturan (nada dasar, birama, instrumen, dll.)</li>
+            </ol>
+            <p>Anda juga bisa <strong>menghapus</strong> partitur dari daftar dengan klik tombol <span class="btn-label">Hapus</span> merah di samping kanan.</p>
+        </section>
+
+        <!-- 8. EKSPOR -->
+        <section id="ekspor">
+            <h2>8. Cara Ekspor ke PDF, PNG, dan JSON</h2>
+            <p>Klik tombol <span class="btn-label">Ekspor</span> di bilah atas untuk membuka menu ekspor.</p>
+
+            <h3>A. Cetak / Simpan PDF (untuk dicetak ke kertas)</h3>
+            <p>Ini cara terbaik jika Anda ingin <strong>mencetak partitur ke kertas</strong> atau <strong>menyimpan sebagai file PDF</strong>.</p>
+            <ol>
+                <li>Klik <span class="btn-label">Cetak / Simpan PDF</span></li>
+                <li>Muncul jendela cetak browser (Print dialog)</li>
+                <li>Untuk <strong>menyimpan sebagai PDF</strong>:
+                    <ul>
+                        <li>Pada pilihan "Printer" atau "Destination", pilih <strong>"Save as PDF"</strong> atau <strong>"Simpan sebagai PDF"</strong></li>
+                        <li>Orientasi halaman otomatis diatur ke <strong>Landscape</strong> (mendatar) agar partitur pas</li>
+                        <li>Klik <strong>"Save"</strong> atau <strong>"Simpan"</strong></li>
+                        <li>Pilih lokasi penyimpanan, lalu klik OK</li>
+                    </ul>
+                </li>
+                <li>Untuk <strong>langsung mencetak ke printer</strong>:
+                    <ul>
+                        <li>Pilih printer yang terhubung</li>
+                        <li>Klik <strong>"Print"</strong> atau <strong>"Cetak"</strong></li>
+                    </ul>
+                </li>
+            </ol>
+            <div class="tip">
+                <strong>Tips:</strong> Hasil PDF sudah rapi &mdash; hanya berisi judul, nama pengarang, dan notasi. Semua tombol dan piano tidak ikut tercetak.
+            </div>
+
+            <h3>B. Unduh Gambar PNG</h3>
+            <p>Menyimpan notasi sebagai <strong>file gambar</strong>. Cocok untuk:</p>
+            <ul>
+                <li>Dikirim lewat WhatsApp sebagai gambar</li>
+                <li>Ditempel di dokumen Word atau PowerPoint</li>
+                <li>Diposting di media sosial</li>
+            </ul>
+            <ol>
+                <li>Klik <span class="btn-label">Unduh Gambar PNG</span></li>
+                <li>File gambar akan otomatis terdownload</li>
+                <li>Cek folder <strong>Downloads</strong> di komputer/HP Anda</li>
+            </ol>
+
+            <h3>C. Unduh File JSON (Backup)</h3>
+            <p>Menyimpan partitur sebagai <strong>file data</strong> yang bisa dibuka kembali di Dolce Notasi. Gunakan ini untuk:</p>
+            <ul>
+                <li><strong>Backup</strong> partitur agar tidak hilang</li>
+                <li><strong>Memindahkan</strong> partitur dari komputer ke HP atau sebaliknya</li>
+                <li><strong>Berbagi</strong> partitur dengan orang lain yang juga menggunakan Dolce Notasi</li>
+            </ul>
+            <ol>
+                <li>Klik <span class="btn-label">Unduh File JSON</span></li>
+                <li>File .json akan terdownload</li>
+                <li>Untuk membuka kembali: klik <span class="btn-label">Ekspor</span> &rarr; <span class="btn-label">Impor File JSON</span> &rarr; pilih file .json yang sudah diunduh</li>
+            </ol>
+            <div class="tip">
+                <strong>Cara memindahkan partitur ke HP:</strong> Unduh JSON di komputer &rarr; kirim file lewat WhatsApp/email ke diri sendiri &rarr; buka Dolce Notasi di HP &rarr; impor file JSON tersebut.
+            </div>
+        </section>
+
+        <!-- 9. TUTORIAL LENGKAP -->
+        <section id="tutorial">
+            <h2>9. Tutorial Lengkap: Menulis Lagu dari Awal sampai Cetak PDF</h2>
+            <p>Mari kita praktik menulis lagu <strong>"Twinkle Twinkle Little Star"</strong> dari nol sampai jadi PDF siap cetak.</p>
+
+            <div class="example-box">
+                <h4>Lagu: Twinkle Twinkle Little Star</h4>
+                <p>Nada: C C G G A A G- | F F E E D D C-<br>
+                (tanda - artinya not setengah)</p>
+            </div>
+
+            <div class="step-title"><span class="step-num">1</span> Siapkan Partitur</div>
+            <ul>
+                <li>Ketik judul: <strong>Twinkle Twinkle Little Star</strong></li>
+                <li>Ketik pengarang: <strong>Traditional, Arr. Dolce Music Class</strong></li>
+                <li>Kunci: <strong>Treble (G)</strong></li>
+                <li>Birama: <strong>4/4</strong></li>
+                <li>Nada Dasar: <strong>C Mayor</strong></li>
+                <li>Tempo: <strong>100</strong></li>
+                <li>Instrumen: <strong>Biola (Violin)</strong></li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">2</span> Tulis Birama 1 (C C G G)</div>
+            <ul>
+                <li>Pastikan durasi <strong>Seperempat</strong> (&#9833;) aktif (tombol berwarna ungu)</li>
+                <li>Pastikan oktaf = <strong>4</strong></li>
+                <li>Klik piano: <strong>Do</strong> (C4) &mdash; not pertama muncul!</li>
+                <li>Klik piano: <strong>Do</strong> (C4) lagi</li>
+                <li>Klik piano: <strong>Sol</strong> (G4)</li>
+                <li>Klik piano: <strong>Sol</strong> (G4)</li>
+                <li>Birama 1 sekarang berisi 4 not seperempat = 4 ketuk = penuh!</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">3</span> Tulis Birama 2 (A A G-)</div>
+            <ul>
+                <li>Durasi masih <strong>Seperempat</strong></li>
+                <li>Klik piano: <strong>La</strong> (A4)</li>
+                <li>Klik piano: <strong>La</strong> (A4)</li>
+                <li>Sekarang ganti durasi ke <strong>Setengah</strong> (&#119134;) &mdash; klik tombol setengah</li>
+                <li>Klik piano: <strong>Sol</strong> (G4)</li>
+                <li>Birama 2 penuh! (1+1+2 = 4 ketuk)</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">4</span> Tulis Birama 3 (F F E E)</div>
+            <ul>
+                <li>Ganti durasi kembali ke <strong>Seperempat</strong> (&#9833;)</li>
+                <li>Klik piano: <strong>Fa</strong> (F4), <strong>Fa</strong> (F4), <strong>Mi</strong> (E4), <strong>Mi</strong> (E4)</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">5</span> Tulis Birama 4 (D D C-)</div>
+            <ul>
+                <li>Klik piano: <strong>Re</strong> (D4), <strong>Re</strong> (D4)</li>
+                <li>Ganti durasi ke <strong>Setengah</strong> (&#119134;)</li>
+                <li>Klik piano: <strong>Do</strong> (C4)</li>
+                <li>Selesai! Anda sudah menulis 4 birama.</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">6</span> Dengarkan Hasilnya</div>
+            <ul>
+                <li>Klik <span class="btn-label">&#9654; Mainkan</span></li>
+                <li>Dengarkan &mdash; apakah melodinya sudah benar?</li>
+                <li>Jika ada yang salah, klik <span class="btn-label">Berhenti</span>, lalu gunakan tombol <span class="btn-label">Hapus</span> untuk mengoreksi</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">7</span> Simpan Partitur</div>
+            <ul>
+                <li>Klik <span class="btn-label">Simpan</span> &rarr; <span class="btn-label">Simpan Baru</span></li>
+                <li>Muncul pesan "Partitur disimpan"</li>
+            </ul>
+
+            <div class="step-title"><span class="step-num">8</span> Ekspor ke PDF</div>
+            <ul>
+                <li>Klik <span class="btn-label">Ekspor</span></li>
+                <li>Klik <span class="btn-label">Cetak / Simpan PDF</span></li>
+                <li>Di jendela cetak, pilih <strong>"Save as PDF"</strong> pada pilihan Printer/Destination</li>
+                <li>Klik <strong>Save/Simpan</strong></li>
+                <li>Pilih folder penyimpanan, beri nama file, klik OK</li>
+                <li>Selesai! File PDF siap dicetak atau dikirim.</li>
+            </ul>
+
+            <div class="tip">
+                <strong>Selamat!</strong> Anda sudah berhasil menulis notasi balok, mendengarkan hasilnya, dan menyimpannya sebagai PDF. Proses yang sama berlaku untuk lagu apa pun &mdash; hanya tinggal menyesuaikan not, durasi, dan pengaturannya.
+            </div>
+        </section>
+
+        <!-- 10. PINTASAN KEYBOARD -->
+        <section id="keyboard">
+            <h2>10. Pintasan Keyboard (Khusus Komputer)</h2>
+            <p>Jika menggunakan komputer, Anda bisa menulis not <strong>lebih cepat</strong> menggunakan keyboard tanpa perlu klik piano:</p>
+            <table>
+                <tr><th>Tombol</th><th>Fungsi</th></tr>
+                <tr><td><span class="kbd">C</span></td><td>Tambah not <strong>Do</strong></td></tr>
+                <tr><td><span class="kbd">D</span></td><td>Tambah not <strong>Re</strong></td></tr>
+                <tr><td><span class="kbd">E</span></td><td>Tambah not <strong>Mi</strong></td></tr>
+                <tr><td><span class="kbd">F</span></td><td>Tambah not <strong>Fa</strong></td></tr>
+                <tr><td><span class="kbd">G</span></td><td>Tambah not <strong>Sol</strong></td></tr>
+                <tr><td><span class="kbd">A</span></td><td>Tambah not <strong>La</strong></td></tr>
+                <tr><td><span class="kbd">B</span></td><td>Tambah not <strong>Si</strong></td></tr>
+                <tr><td colspan="2" style="border:none;padding:4px"></td></tr>
+                <tr><td><span class="kbd">1</span></td><td>Durasi: not penuh</td></tr>
+                <tr><td><span class="kbd">2</span></td><td>Durasi: not setengah</td></tr>
+                <tr><td><span class="kbd">3</span></td><td>Durasi: not seperempat (default)</td></tr>
+                <tr><td><span class="kbd">4</span></td><td>Durasi: not seperdelapan</td></tr>
+                <tr><td><span class="kbd">5</span></td><td>Durasi: not seperenambelas</td></tr>
+                <tr><td colspan="2" style="border:none;padding:4px"></td></tr>
+                <tr><td><span class="kbd">.</span> (titik)</td><td>Aktif/nonaktifkan not bertitik (dotted)</td></tr>
+                <tr><td><span class="kbd">R</span></td><td>Tambah istirahat (rest)</td></tr>
+                <tr><td><span class="kbd">Backspace</span></td><td>Hapus not terakhir</td></tr>
+                <tr><td><span class="kbd">Spasi</span></td><td>Mainkan / Berhenti</td></tr>
+                <tr><td><span class="kbd">&uarr;</span> Panah Atas</td><td>Naikkan oktaf</td></tr>
+                <tr><td><span class="kbd">&darr;</span> Panah Bawah</td><td>Turunkan oktaf</td></tr>
+            </table>
+
+            <div class="example-box">
+                <h4>Contoh: Menulis C D E F pakai keyboard</h4>
+                <p>Tekan: <span class="kbd">3</span> (pilih seperempat) &rarr; <span class="kbd">C</span> <span class="kbd">D</span> <span class="kbd">E</span> <span class="kbd">F</span><br>
+                Empat not seperempat langsung muncul di birama!</p>
+            </div>
+        </section>
+
+        <!-- 11. ANDROID -->
+        <section id="android">
+            <h2>11. Panduan untuk HP Android</h2>
+
+            <h3>Cara Membuka di HP</h3>
+            <ol>
+                <li>Buka browser <strong>Chrome</strong> di HP Samsung Anda</li>
+                <li>Ketik alamat website Dolce Notasi di address bar</li>
+                <li>Aplikasi akan terbuka &mdash; tampilannya sudah disesuaikan untuk layar HP</li>
+            </ol>
+
+            <h3>Tips Penggunaan di HP</h3>
+            <ul>
+                <li><strong>Putar HP ke landscape (horizontal)</strong> untuk tampilan paranada yang lebih luas</li>
+                <li><strong>Scroll ke kanan</strong> pada piano jika tuts tidak muat di layar</li>
+                <li><strong>Scroll ke bawah</strong> pada area notasi jika partitur sudah panjang</li>
+                <li>Sentuh tuts piano untuk menambah not (sama seperti klik di komputer)</li>
+                <li><strong>Sentuh layar terlebih dahulu</strong> sebelum memutar playback (kebutuhan browser Android)</li>
+            </ul>
+
+            <h3>Menambahkan ke Layar Utama (Seperti Aplikasi)</h3>
+            <p>Agar tidak perlu mengetik alamat website setiap kali:</p>
+            <ol>
+                <li>Buka Dolce Notasi di Chrome</li>
+                <li>Klik menu Chrome (ikon tiga titik di kanan atas)</li>
+                <li>Pilih <strong>"Tambahkan ke Layar Utama"</strong> atau <strong>"Add to Home Screen"</strong></li>
+                <li>Ketik nama (misalnya "Dolce Notasi"), lalu klik <strong>Tambahkan</strong></li>
+                <li>Ikon akan muncul di layar utama HP, seperti aplikasi biasa!</li>
+            </ol>
+
+            <h3>Ekspor di HP</h3>
+            <ul>
+                <li><strong>PDF</strong>: Klik Ekspor &rarr; Cetak / Simpan PDF &rarr; pilih "Save as PDF" di menu print</li>
+                <li><strong>PNG</strong>: File gambar otomatis masuk ke folder <strong>Downloads</strong></li>
+                <li><strong>JSON</strong>: File data masuk ke folder <strong>Downloads</strong>, bisa dikirim lewat WhatsApp/email</li>
+            </ul>
+        </section>
+
+        <!-- 12. FAQ -->
+        <section id="faq">
+            <h2>12. Pertanyaan Umum &amp; Pemecahan Masalah</h2>
+
+            <h3>Suara tidak keluar saat playback</h3>
+            <ul>
+                <li>Pastikan volume perangkat tidak di-mute</li>
+                <li>Di HP: sentuh layar/klik tombol apa saja terlebih dahulu</li>
+                <li>Coba refresh halaman (F5 di komputer, atau tarik layar ke bawah di HP)</li>
+                <li>Pastikan koneksi internet aktif (diperlukan untuk memuat pustaka suara pertama kali)</li>
+            </ul>
+
+            <h3>Notasi tidak muncul di area paranada</h3>
+            <ul>
+                <li>Pastikan <strong>koneksi internet aktif</strong> (pustaka notasi dimuat dari internet)</li>
+                <li>Coba refresh halaman</li>
+                <li>Jika masih tidak muncul, buka di browser lain (Chrome direkomendasikan)</li>
+            </ul>
+
+            <h3>Not tidak bisa ditambahkan / muncul pesan "Durasi terlalu panjang"</h3>
+            <ul>
+                <li>Birama sudah hampir penuh &mdash; sisa ketukannya kurang untuk durasi not yang dipilih</li>
+                <li><strong>Solusi:</strong> Pilih durasi yang lebih pendek, atau tambahkan istirahat untuk mengisi sisa ketukan</li>
+            </ul>
+
+            <h3>Bagaimana cara menulis not mol (flat)?</h3>
+            <ul>
+                <li>Klik tombol <strong>&#9837; (Mol)</strong> di bagian Aksidental</li>
+                <li>Tombol berubah ungu (aktif)</li>
+                <li>Klik tuts putih di piano &mdash; not akan diturunkan setengah nada</li>
+                <li>Contoh: Klik mol, lalu klik Re (D) = Reb (Db)</li>
+                <li>Jangan lupa klik tombol mol lagi untuk menonaktifkan setelah selesai</li>
+            </ul>
+
+            <h3>Bagaimana membatalkan kres dari key signature?</h3>
+            <ul>
+                <li>Contoh: Lagu di G Mayor, semua F otomatis jadi F#. Untuk menulis F natural:</li>
+                <li>Klik tombol <strong>&#9838; (Natural)</strong></li>
+                <li>Klik tuts Fa (F) di piano</li>
+                <li>Tanda natural akan muncul di depan not F</li>
+            </ul>
+
+            <h3>Apakah partitur bisa hilang?</h3>
+            <ul>
+                <li>Partitur yang disimpan dengan tombol <strong>Simpan</strong> tersimpan di browser</li>
+                <li>Jika Anda menghapus data browser atau mengganti browser, data bisa hilang</li>
+                <li><strong>Untuk keamanan:</strong> Selalu ekspor ke JSON atau PDF sebagai backup!</li>
+            </ul>
+
+            <h3>Bagaimana memindahkan partitur dari komputer ke HP?</h3>
+            <ol>
+                <li>Di komputer: Ekspor &rarr; Unduh File JSON</li>
+                <li>Kirim file .json lewat WhatsApp/email ke diri sendiri</li>
+                <li>Di HP: Buka Dolce Notasi &rarr; Ekspor &rarr; Impor File JSON</li>
+                <li>Pilih file .json yang sudah diunduh &rarr; partitur langsung terbuka!</li>
+            </ol>
+
+            <h3>Apakah bisa menulis untuk dua tangan piano (kunci G dan F bersamaan)?</h3>
+            <p>Saat ini Dolce Notasi mendukung <strong>satu paranada</strong> (kunci G atau kunci F). Untuk aransemen dua tangan piano, Anda bisa membuat dua partitur terpisah &mdash; satu untuk tangan kanan (kunci G) dan satu untuk tangan kiri (kunci F), kemudian mencetaknya terpisah. Fitur grand staff (dua paranada bersamaan) akan hadir di versi berikutnya.</p>
+        </section>
+
+        <a href="index.html" class="back-link">&larr; Kembali ke Editor</a>
+    </div>
+
+    <footer>
+        <p>Dolce Notasi &copy; 2026 &mdash; Dibuat khusus untuk Dolce Music Class</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dolce Notasi - Editor Notasi Balok</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2d1b69">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="app-header">
+        <div class="header-left">
+            <h1>Dolce Notasi</h1>
+            <span class="subtitle">Editor Notasi Balok</span>
+        </div>
+        <div class="header-right">
+            <button id="btn-new" class="header-btn" title="Partitur Baru">Baru</button>
+            <button id="btn-save" class="header-btn" title="Simpan">Simpan</button>
+            <button id="btn-load" class="header-btn" title="Buka">Buka</button>
+            <button id="btn-export" class="header-btn" title="Ekspor">Ekspor</button>
+            <button id="btn-manual" class="header-btn" title="Panduan">?</button>
+        </div>
+    </header>
+
+    <div id="score-info">
+        <input type="text" id="score-title" placeholder="Judul Lagu" value="Tanpa Judul">
+        <input type="text" id="score-composer" placeholder="Pengarang / Arranger" value="">
+    </div>
+
+    <div id="toolbar">
+        <div class="tool-group">
+            <label>Kunci:</label>
+            <select id="sel-clef">
+                <option value="treble">Treble (G)</option>
+                <option value="bass">Bass (F)</option>
+            </select>
+        </div>
+        <div class="tool-group">
+            <label>Birama:</label>
+            <select id="sel-time">
+                <option value="4/4">4/4</option>
+                <option value="3/4">3/4</option>
+                <option value="2/4">2/4</option>
+                <option value="6/8">6/8</option>
+                <option value="2/2">2/2</option>
+            </select>
+        </div>
+        <div class="tool-group">
+            <label>Nada Dasar:</label>
+            <select id="sel-key">
+                <option value="C">C Mayor</option>
+                <option value="G">G Mayor</option>
+                <option value="D">D Mayor</option>
+                <option value="A">A Mayor</option>
+                <option value="E">E Mayor</option>
+                <option value="B">B Mayor</option>
+                <option value="F">F Mayor</option>
+                <option value="Bb">Bb Mayor</option>
+                <option value="Eb">Eb Mayor</option>
+                <option value="Ab">Ab Mayor</option>
+                <option value="Am">A Minor</option>
+                <option value="Em">E Minor</option>
+                <option value="Dm">D Minor</option>
+                <option value="Gm">G Minor</option>
+                <option value="Cm">C Minor</option>
+                <option value="Fm">F Minor</option>
+            </select>
+        </div>
+        <div class="tool-group">
+            <label>Tempo:</label>
+            <input type="number" id="inp-tempo" value="120" min="40" max="240" step="1">
+            <span>BPM</span>
+        </div>
+        <div class="tool-group">
+            <label>Instrumen:</label>
+            <select id="sel-instrument">
+                <option value="violin">Biola (Violin)</option>
+                <option value="piano">Piano</option>
+                <option value="flute">Flute</option>
+                <option value="organ">Organ</option>
+                <option value="cello">Cello</option>
+                <option value="synth">Synthesizer</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="note-controls">
+        <div class="control-section">
+            <label>Durasi Not:</label>
+            <div class="btn-row">
+                <button class="dur-btn" data-dur="w" title="Penuh (Whole)">&#119133;</button>
+                <button class="dur-btn" data-dur="h" title="Setengah (Half)">&#119134;</button>
+                <button class="dur-btn active" data-dur="q" title="Seperempat (Quarter)">&#9833;</button>
+                <button class="dur-btn" data-dur="8" title="Seperdelapan (Eighth)">&#9834;</button>
+                <button class="dur-btn" data-dur="16" title="Seperenambelas (16th)">&#119137;</button>
+            </div>
+        </div>
+        <div class="control-section">
+            <label>Aksidental:</label>
+            <div class="btn-row">
+                <button class="acc-btn" data-acc="#" title="Kres (Sharp)">&#9839;</button>
+                <button class="acc-btn" data-acc="b" title="Mol (Flat)">&#9837;</button>
+                <button class="acc-btn" data-acc="n" title="Natural">&#9838;</button>
+            </div>
+        </div>
+        <div class="control-section">
+            <label>Lainnya:</label>
+            <div class="btn-row">
+                <button id="btn-dot" class="mod-btn" title="Titik (Dotted)">Titik</button>
+                <button id="btn-rest" class="mod-btn" title="Istirahat (Rest)">Ist.</button>
+                <button id="btn-tie" class="mod-btn" title="Legato (Tie)">Legato</button>
+            </div>
+        </div>
+        <div class="control-section">
+            <label>Edit:</label>
+            <div class="btn-row">
+                <button id="btn-undo" class="edit-btn" title="Hapus Not Terakhir">Hapus</button>
+                <button id="btn-clear-measure" class="edit-btn" title="Hapus Birama">Hapus Bar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="playback-bar">
+        <button id="btn-play" class="play-btn" title="Mainkan">&#9654; Mainkan</button>
+        <button id="btn-stop" class="play-btn" title="Berhenti" disabled>&#9632; Berhenti</button>
+        <div id="playback-progress">
+            <div id="progress-fill"></div>
+        </div>
+        <span id="playback-status">Siap</span>
+    </div>
+
+    <div id="notation-container">
+        <div id="notation"></div>
+    </div>
+
+    <div id="piano-section">
+        <div class="octave-selector">
+            <label>Oktaf:</label>
+            <button class="oct-btn" data-oct="2">2</button>
+            <button class="oct-btn" data-oct="3">3</button>
+            <button class="oct-btn active" data-oct="4">4</button>
+            <button class="oct-btn" data-oct="5">5</button>
+            <button class="oct-btn" data-oct="6">6</button>
+        </div>
+        <div id="note-preview">Klik piano untuk menambah not</div>
+        <div id="piano-keyboard"></div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <!-- Modal Save -->
+    <div id="modal-save" class="modal hidden">
+        <div class="modal-content">
+            <h2>Simpan Partitur</h2>
+            <div id="save-list"></div>
+            <div class="modal-actions">
+                <button id="btn-save-new" class="modal-btn primary">Simpan Baru</button>
+                <button class="modal-btn cancel modal-close">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Load -->
+    <div id="modal-load" class="modal hidden">
+        <div class="modal-content">
+            <h2>Buka Partitur</h2>
+            <div id="load-list"></div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel modal-close">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Export -->
+    <div id="modal-export" class="modal hidden">
+        <div class="modal-content">
+            <h2>Ekspor Partitur</h2>
+            <div class="export-options">
+                <button id="btn-export-pdf" class="modal-btn primary">Cetak / Simpan PDF</button>
+                <button id="btn-export-png" class="modal-btn primary">Unduh Gambar PNG</button>
+                <button id="btn-export-json" class="modal-btn">Unduh File JSON (backup)</button>
+                <button id="btn-import-json" class="modal-btn">Impor File JSON</button>
+                <input type="file" id="file-import" accept=".json" class="hidden">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel modal-close">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@3.0.9/releases/vexflow-min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+    <script src="app.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+    }
+    </script>
+</body>
+</html>
