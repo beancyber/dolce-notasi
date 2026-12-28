@@ -105,8 +105,23 @@
             return false;
         }
 
-        var key = letter + (accidental === "#" ? "#" : accidental === "b" ? "b" : "") + "/" + octave;
-        var displayAcc = getDisplayAccidental(letter, accidental);
+        var keySigAcc = KEY_SIG_ACCIDENTALS[state.score.keySignature] || {};
+        var keyAcc = keySigAcc[letter] || null;
+        var effectiveAcc;
+        var displayAcc;
+
+        if (accidental === "n") {
+            effectiveAcc = null;
+            displayAcc = keyAcc ? "n" : null;
+        } else if (!accidental) {
+            effectiveAcc = keyAcc;
+            displayAcc = null;
+        } else {
+            effectiveAcc = accidental;
+            displayAcc = (accidental === keyAcc) ? null : accidental;
+        }
+
+        var key = letter + (effectiveAcc === "#" ? "#" : effectiveAcc === "b" ? "b" : "") + "/" + octave;
 
         measure.notes.push({
             keys: [key],
@@ -114,7 +129,7 @@
             dotted: dotted,
             isRest: false,
             accidental: displayAcc,
-            rawAccidental: accidental
+            rawAccidental: effectiveAcc
         });
 
         renderScore();
@@ -176,16 +191,6 @@
                 return;
             }
         }
-    }
-
-    function getDisplayAccidental(letter, accidental) {
-        var keySigAcc = KEY_SIG_ACCIDENTALS[state.score.keySignature] || {};
-        var keyAcc = keySigAcc[letter] || null;
-
-        if (!accidental && !keyAcc) return null;
-        if (accidental === keyAcc) return null;
-        if (!accidental && keyAcc) return "n";
-        return accidental;
     }
 
     // =========================================================================
@@ -731,26 +736,38 @@
         var octave = parseInt(key.dataset.octave);
         var acc = key.dataset.acc || null;
 
-        if (state.selectedAccidental === "b" && !acc) {
+        if (state.selectedAccidental === "n") {
+            acc = "n";
+        } else if (state.selectedAccidental === "b" && !acc) {
             acc = "b";
         } else if (state.selectedAccidental === "#" && !acc) {
             acc = "#";
-        } else if (state.selectedAccidental === "n") {
-            acc = null;
         }
 
         // Visual feedback
         key.classList.add("active");
         setTimeout(function () { key.classList.remove("active"); }, 150);
 
+        // Determine effective pitch for preview and display
+        var keySigAcc = KEY_SIG_ACCIDENTALS[state.score.keySignature] || {};
+        var keyAcc = keySigAcc[letter] || null;
+        var previewAcc;
+        if (acc === "n") {
+            previewAcc = null;
+        } else if (!acc) {
+            previewAcc = keyAcc;
+        } else {
+            previewAcc = acc;
+        }
+
         // Play preview sound
-        playPreviewNote(letter, octave, acc);
+        playPreviewNote(letter, octave, previewAcc);
 
         // Add to score
         addNoteToScore(letter, octave, acc);
 
         // Update preview text
-        var display = letter.toUpperCase() + (acc === "#" ? "#" : acc === "b" ? "b" : "") + octave;
+        var display = letter.toUpperCase() + (previewAcc === "#" ? "#" : previewAcc === "b" ? "b" : "") + octave;
         var solmization = NOTE_LABELS_ID[letter] || "";
         document.getElementById("note-preview").textContent = solmization + " (" + display + ")";
     }
@@ -955,7 +972,8 @@
     }
 
     function addNoteByKey(letter) {
-        addNoteToScore(letter, state.octave, state.selectedAccidental);
+        var acc = state.selectedAccidental || null;
+        addNoteToScore(letter, state.octave, acc);
     }
 
     function changeOctave(delta) {
