@@ -1,4 +1,4 @@
-var CACHE_NAME = "dolce-notasi-v1";
+var CACHE_NAME = "dolce-notasi-v3";
 var ASSETS = [
     "./",
     "./index.html",
@@ -35,9 +35,25 @@ self.addEventListener("activate", function (e) {
 });
 
 self.addEventListener("fetch", function (e) {
-    e.respondWith(
-        caches.match(e.request).then(function (cached) {
-            return cached || fetch(e.request).then(function (resp) {
+    if (e.request.url.indexOf("cdn.jsdelivr.net") !== -1 || e.request.url.indexOf("fonts.googleapis.com") !== -1) {
+        e.respondWith(
+            caches.match(e.request).then(function (cached) {
+                return cached || fetch(e.request).then(function (resp) {
+                    if (resp && resp.status === 200) {
+                        var clone = resp.clone();
+                        caches.open(CACHE_NAME).then(function (cache) {
+                            cache.put(e.request, clone);
+                        });
+                    }
+                    return resp;
+                });
+            }).catch(function () {
+                return caches.match(e.request);
+            })
+        );
+    } else {
+        e.respondWith(
+            fetch(e.request).then(function (resp) {
                 if (resp && resp.status === 200) {
                     var clone = resp.clone();
                     caches.open(CACHE_NAME).then(function (cache) {
@@ -45,11 +61,11 @@ self.addEventListener("fetch", function (e) {
                     });
                 }
                 return resp;
-            });
-        }).catch(function () {
-            if (e.request.destination === "document") {
-                return caches.match("./index.html");
-            }
-        })
-    );
+            }).catch(function () {
+                return caches.match(e.request).then(function (cached) {
+                    return cached || (e.request.destination === "document" ? caches.match("./index.html") : undefined);
+                });
+            })
+        );
+    }
 });
