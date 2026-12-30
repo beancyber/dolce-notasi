@@ -437,8 +437,20 @@
 
     async function ensureTone() {
         if (!state.toneStarted) {
-            await Tone.start();
+            try {
+                await Promise.race([
+                    Tone.start(),
+                    new Promise(function (_, reject) {
+                        setTimeout(function () { reject(new Error("timeout")); }, 2000);
+                    })
+                ]);
+            } catch (e) {
+                try { Tone.getContext().resume(); } catch (e2) {}
+            }
             state.toneStarted = true;
+        }
+        if (Tone.getContext().state !== "running") {
+            try { Tone.getContext().resume(); } catch (e) {}
         }
         if (!state.synth) {
             createInstrumentSynth(state.instrument);
@@ -760,6 +772,13 @@
 
     function onPianoKey(e) {
         e.preventDefault();
+        // Resume audio on every piano key press (user gesture)
+        try {
+            if (typeof Tone !== "undefined" && Tone.getContext().state !== "running") {
+                Tone.getContext().resume();
+            }
+        } catch (ex) {}
+
         var key = e.currentTarget;
         var letter = key.dataset.letter;
         var octave = parseInt(key.dataset.octave);
@@ -804,6 +823,7 @@
     async function playPreviewNote(letter, octave, acc) {
         try {
             await ensureTone();
+            if (!state.synth) return;
             var pitch = letter.charAt(0).toUpperCase() + (acc === "#" ? "#" : acc === "b" ? "b" : "") + octave;
             state.synth.triggerAttackRelease(pitch, "8n");
         } catch (e) { /* audio not available */ }
@@ -872,7 +892,14 @@
     }
 
     function setupPlayback() {
-        document.getElementById("btn-play").addEventListener("click", startPlayback);
+        document.getElementById("btn-play").addEventListener("click", function () {
+            try {
+                if (typeof Tone !== "undefined" && Tone.getContext().state !== "running") {
+                    Tone.getContext().resume();
+                }
+            } catch (ex) {}
+            startPlayback();
+        });
         document.getElementById("btn-stop").addEventListener("click", stopPlayback);
     }
 
@@ -1147,6 +1174,20 @@
         setupKeyboardShortcuts();
         buildPianoKeyboard();
         renderScore();
+
+        // Resume AudioContext on any user interaction (browser autoplay policy)
+        function resumeAudio() {
+            if (typeof Tone !== "undefined") {
+                try {
+                    if (Tone.getContext().state !== "running") {
+                        Tone.getContext().resume();
+                    }
+                } catch (e) {}
+            }
+        }
+        document.addEventListener("click", resumeAudio, { passive: true });
+        document.addEventListener("touchstart", resumeAudio, { passive: true });
+        document.addEventListener("pointerdown", resumeAudio, { passive: true });
 
         // Handle window resize
         var resizeTimer;

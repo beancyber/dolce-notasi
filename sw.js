@@ -1,4 +1,4 @@
-var CACHE_NAME = "dolce-notasi-v5";
+var CACHE_NAME = "dolce-notasi-v6";
 var ASSETS = [
     "./",
     "./index.html",
